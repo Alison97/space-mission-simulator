@@ -1,0 +1,24 @@
+# Local PostgreSQL for the "dev" profile.
+# Start:  docker compose up -d
+# Stop:   docker compose down        (add -v to also delete the data)
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: spacesim-postgres
+    environment:
+      POSTGRES_DB: spacesim
+      POSTGRES_USER: spacesim
+      POSTGRES_PASSWORD: spacesim
+    ports:
+      # Host port 5433: port 5432 is used by the PostgreSQL installed on Windows.
+      - "5433:5432"
+    volumes:
+      - spacesim-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spacesim -d spacesim"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  spacesim-data:
