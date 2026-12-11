@@ -14,7 +14,7 @@ Estados: `PLANNED → FUELING → LIFTOFF → STAGE_SEPARATION → ORBIT → COM
 Incluye además una **bodega** (combustible y piezas) y una **cola de lanzamiento** (una sola plataforma), para practicar transacciones, colas y concurrencia.
 
 ## Stack (decidido)
-- **Java 17** (ya instalado: Oracle JDK 17.0.8) · **Spring Boot 3.5.x** · **Maven** (3.9.6 instalado; usar Maven Wrapper).
+- **Java 21** (Temurin 21 portátil en `C:\Users\Alison\.jdks\`; el JDK 17 de Oracle sigue instalado) · **Spring Boot 3.5.x** · **Maven** (3.9.6 instalado; usar Maven Wrapper).
 - PostgreSQL 16 con Docker. Alison usa **Rancher Desktop** (Docker 24, WSL2). Para tests: H2 y Testcontainers.
 - JUnit 5, Mockito, AssertJ, springdoc-openapi (Swagger).
 - Calidad: **Spotless** (Google Java Format), **Checkstyle** y **JaCoCo**.
