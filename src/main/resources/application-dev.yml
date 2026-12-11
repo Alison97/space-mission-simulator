@@ -1,0 +1,14 @@
+# Profile "dev": PostgreSQL started with `docker compose up -d` (see compose.yaml).
+# Values can be overridden with environment variables (DB_URL, DB_USER, DB_PASSWORD).
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/spacesim}
+    username: ${DB_USER:spacesim}
+    password: ${DB_PASSWORD:spacesim}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true

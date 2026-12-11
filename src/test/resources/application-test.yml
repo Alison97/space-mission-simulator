@@ -1,0 +1,11 @@
+# Profile "test": in-memory H2, no Docker needed.
+# MODE=PostgreSQL makes H2 behave more like PostgreSQL.
+spring:
+  datasource:
+    url: jdbc:h2:mem:spacesim;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop

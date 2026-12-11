@@ -1,6 +1,11 @@
 spring:
   application:
     name: space-mission-simulator
+  profiles:
+    # Profile used when none is given: local development with PostgreSQL.
+    default: dev
+  jpa:
+    open-in-view: false
 
 management:
   endpoints:
