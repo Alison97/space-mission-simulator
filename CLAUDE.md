@@ -18,7 +18,7 @@ Incluye además una **bodega** (combustible y piezas) y una **cola de lanzamient
 - PostgreSQL 16 con Docker. Alison usa **Rancher Desktop** (Docker 24, WSL2). Para tests: H2 y Testcontainers.
 - JUnit 5, Mockito, AssertJ, springdoc-openapi (Swagger).
 - Calidad: **Spotless** (Google Java Format), **Checkstyle** y **JaCoCo**.
-- CI: **GitHub Actions** (formato, Checkstyle, `./mvnw verify`, reporte JaCoCo).
+- CI: **GitHub Actions** (formato, Checkstyle, `./mvnw verify`, reporte de tests JUnit y reporte de cobertura JaCoCo).
 - Paquete base: `com.alison.spacesim` (subpaquetes: `domain`, `persistence`, `service`, `web`, `config`).
 - `project.build.sourceEncoding=UTF-8`: el Windows de Alison usa Cp1252.
 - Login (Spring Security + JWT): **después del lunes**.
