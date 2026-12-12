@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+    "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+    "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<!--
+  Style and naming rules for Space Mission Simulator.
+  Formatting (indentation, spaces, line wrapping) is handled by Spotless with
+  Google Java Format, so these rules focus on naming, encapsulation and common bugs.
+  Docs for each rule: https://checkstyle.org/checks.html
+-->
+<module name="Checker">
+  <property name="charset" value="UTF-8"/>
+  <property name="severity" value="error"/>
+  <property name="fileExtensions" value="java"/>
+
+  <!-- Allows @SuppressWarnings("checkstyle:RuleName") in exceptional cases. -->
+  <module name="SuppressWarningsFilter"/>
+
+  <module name="FileTabCharacter"/>
+  <module name="NewlineAtEndOfFile">
+    <property name="lineSeparator" value="lf"/>
+  </module>
+  <module name="LineLength">
+    <property name="max" value="100"/>
+    <property name="ignorePattern" value="^package.*|^import.*|https?://"/>
+  </module>
+
+  <module name="TreeWalker">
+    <module name="SuppressWarningsHolder"/>
+
+    <!-- Naming -->
+    <module name="OuterTypeFilename"/>
+    <module name="PackageName">
+      <property name="format" value="^[a-z]+(\.[a-z][a-z0-9]*)*$"/>
+    </module>
+    <module name="TypeName"/>
+    <module name="MethodName">
+      <!-- camelCase; underscores allowed for test names like nextStep_failsWhenCompleted -->
+      <property name="format" value="^[a-z][a-zA-Z0-9]*(_[a-zA-Z0-9]+)*$"/>
+    </module>
+    <module name="MemberName"/>
+    <module name="ParameterName"/>
+    <module name="LambdaParameterName"/>
+    <module name="LocalVariableName"/>
+    <module name="LocalFinalVariableName"/>
+    <module name="StaticVariableName"/>
+    <module name="ConstantName"/>
+
+    <!-- Imports -->
+    <module name="AvoidStarImport"/>
+    <module name="RedundantImport"/>
+    <module name="UnusedImports"/>
+
+    <!-- Encapsulation and class design -->
+    <module name="VisibilityModifier">
+      <property name="allowPublicFinalFields" value="false"/>
+      <property name="ignoreAnnotationCanonicalNames"
+                value="org.junit.jupiter.api.io.TempDir, org.mockito.Mock, org.mockito.InjectMocks, org.mockito.Spy, org.mockito.Captor"/>
+    </module>
+    <module name="ModifierOrder"/>
+    <module name="OneTopLevelClass"/>
+
+    <!-- Common bugs and readability -->
+    <module name="NeedBraces"/>
+    <module name="EmptyCatchBlock"/>
+    <module name="EmptyStatement"/>
+    <module name="EqualsHashCode"/>
+    <module name="StringLiteralEquality"/>
+    <module name="FallThrough"/>
+    <module name="SimplifyBooleanExpression"/>
+    <module name="SimplifyBooleanReturn"/>
+    <module name="OneStatementPerLine"/>
+    <module name="MultipleVariableDeclarations"/>
+    <module name="ArrayTypeStyle"/>
+    <module name="UpperEll"/>
+  </module>
+</module>
