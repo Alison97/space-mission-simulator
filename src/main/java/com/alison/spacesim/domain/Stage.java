@@ -1,5 +1,7 @@
 package com.alison.spacesim.domain;
 
+import com.alison.spacesim.domain.exception.InsufficientFuelException;
+
 /**
  * One stage of a rocket: it has its own fuel tank and can be separated from the rocket.
  *
@@ -7,7 +9,6 @@ package com.alison.spacesim.domain;
  * fuel or be separated again.
  */
 public class Stage {
-
   private final StageType type;
   private double fuel;
   private final double maxFuel;
@@ -29,7 +30,6 @@ public class Stage {
       throw new IllegalArgumentException("Max fuel must be greater than 0");
     }
     this.maxFuel = maxFuel;
-
     this.fuel = maxFuel;
     this.separated = false;
   }
@@ -63,12 +63,9 @@ public class Stage {
     double fuelToConsumePerStep = type.fuelPerStep();
 
     if (fuel < fuelToConsumePerStep) {
-      throw new IllegalStateException(
-          "Not enough fuel: requested " + fuelToConsumePerStep + ", available " + fuel);
+      throw new InsufficientFuelException(fuelToConsumePerStep, fuel);
     }
     fuel -= fuelToConsumePerStep;
-
-    //  TODO(ALI-9): cambia la excepción de "no alcanza" por InsufficientFuelException.
   }
 
   /** Separates this stage from the rocket. A stage can only be separated once. */

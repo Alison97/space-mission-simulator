@@ -1,5 +1,6 @@
 package com.alison.spacesim.domain;
 
+import com.alison.spacesim.domain.exception.NoActiveStageException;
 import java.util.List;
 
 /**
@@ -8,7 +9,6 @@ import java.util.List;
  * <p>The active stage is the first stage that has not been separated yet.
  */
 public class Rocket {
-
   private final String name;
   private final double massKg;
   private final List<Stage> stages;
@@ -21,7 +21,6 @@ public class Rocket {
    * @param stages stages in burn order, at least one
    */
   public Rocket(String name, double massKg, List<Stage> stages) {
-
     if (name == null || name.isBlank()) {
       throw new IllegalArgumentException("Name cannot be null or blank");
     }
@@ -58,8 +57,7 @@ public class Rocket {
         return stage;
       }
     }
-    //  TODO(ALI-9): cambia esa excepción por NoActiveStageException.
-    throw new IllegalStateException("All stages are separated");
+    throw new NoActiveStageException(getName());
   }
 
   /** Separates the active stage, so the next one becomes active. */
