@@ -8,11 +8,10 @@ package com.alison.spacesim.domain;
  */
 public class Stage {
 
-  // TODO(ALI-8): declara los atributos PRIVADOS de la etapa:
-  //  - el tipo (StageType)
-  //  - el combustible actual
-  //  - el combustible máximo (¿puede cambiar después de crear la etapa? → piensa en `final`)
-  //  - si está separada o no
+  private final StageType type;
+  private double fuel;
+  private final double maxFuel;
+  private boolean separated;
 
   /**
    * Creates a full, attached stage.
@@ -21,47 +20,62 @@ public class Stage {
    * @param maxFuel tank capacity, greater than 0
    */
   public Stage(StageType type, double maxFuel) {
-    // TODO(ALI-8): valida y luego asigna los atributos.
-    //  - type null      → IllegalArgumentException
-    //  - maxFuel <= 0   → IllegalArgumentException
-    //  - La etapa nace LLENA (combustible actual = maxFuel) y NO separada.
+    if (type == null) {
+      throw new IllegalArgumentException("Stage type cannot be null");
+    }
+    this.type = type;
+
+    if (maxFuel <= 0.0) {
+      throw new IllegalArgumentException("Max fuel must be greater than 0");
+    }
+    this.maxFuel = maxFuel;
+
+    this.fuel = maxFuel;
+    this.separated = false;
   }
 
   public StageType getType() {
-    throw new UnsupportedOperationException("TODO(ALI-8)");
+    return type;
   }
 
   public double getFuel() {
-    throw new UnsupportedOperationException("TODO(ALI-8)");
+    return fuel;
   }
 
   public double getMaxFuel() {
-    throw new UnsupportedOperationException("TODO(ALI-8)");
+    return maxFuel;
   }
 
   public boolean isSeparated() {
-    throw new UnsupportedOperationException("TODO(ALI-8)");
+    return separated;
   }
 
   /** Returns true when the tank has no fuel left. */
   public boolean isEmpty() {
-    throw new UnsupportedOperationException("TODO(ALI-8)");
+    return fuel <= 0.0;
   }
 
   /** Burns the fuel of one mission step: {@code type.fuelPerStep()}. */
   public void consumeFuel() {
-    // TODO(ALI-8): resta type.fuelPerStep() al combustible actual.
-    //  - Si la etapa está separada           → IllegalStateException
-    //  - Si no alcanza el combustible        → IllegalStateException, y el combustible NO cambia
-    //  Fíjate en el orden: primero validas y solo después modificas el estado.
+    if (isSeparated()) {
+      throw new IllegalStateException("Stage is separated");
+    }
+    double fuelToConsumePerStep = type.fuelPerStep();
+
+    if (fuel < fuelToConsumePerStep) {
+      throw new IllegalStateException(
+          "Not enough fuel: requested " + fuelToConsumePerStep + ", available " + fuel);
+    }
+    fuel -= fuelToConsumePerStep;
+
     //  TODO(ALI-9): cambia la excepción de "no alcanza" por InsufficientFuelException.
-    throw new UnsupportedOperationException("TODO(ALI-8)");
   }
 
   /** Separates this stage from the rocket. A stage can only be separated once. */
   public void separate() {
-    // TODO(ALI-8): marca la etapa como separada.
-    //  - Si ya estaba separada → IllegalStateException
-    throw new UnsupportedOperationException("TODO(ALI-8)");
+    if (isSeparated()) {
+      throw new IllegalStateException("Stage is already separated");
+    }
+    this.separated = true;
   }
 }

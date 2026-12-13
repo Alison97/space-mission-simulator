@@ -9,7 +9,9 @@ import java.util.List;
  */
 public class Rocket {
 
-  // TODO(ALI-8): declara los atributos PRIVADOS: nombre, masa en kg y la lista de etapas.
+  private final String name;
+  private final double massKg;
+  private final List<Stage> stages;
 
   /**
    * Creates a rocket.
@@ -19,39 +21,49 @@ public class Rocket {
    * @param stages stages in burn order, at least one
    */
   public Rocket(String name, double massKg, List<Stage> stages) {
-    // TODO(ALI-8): valida y asigna.
-    //  - name null o en blanco ("", "   ")  → IllegalArgumentException   (pista: String.isBlank())
-    //  - massKg <= 0                        → IllegalArgumentException
-    //  - stages null o vacía                → IllegalArgumentException
-    //  - Guarda una COPIA de la lista, no la lista que te pasan (pista: List.copyOf).
-    //    ¿Por qué? Si guardas la original, quien creó el cohete podría seguir cambiándola
-    //    desde afuera y romper tus reglas. Hay un test que lo comprueba.
+
+    if (name == null || name.isBlank()) {
+      throw new IllegalArgumentException("Name cannot be null or blank");
+    }
+    this.name = name;
+
+    if (massKg <= 0.0) {
+      throw new IllegalArgumentException("Mass must be greater than 0");
+    }
+    this.massKg = massKg;
+
+    if (stages == null || stages.isEmpty()) {
+      throw new IllegalArgumentException("Stages cannot be null or empty");
+    }
+    this.stages = List.copyOf(stages);
   }
 
   public String getName() {
-    throw new UnsupportedOperationException("TODO(ALI-8)");
+    return name;
   }
 
   public double getMassKg() {
-    throw new UnsupportedOperationException("TODO(ALI-8)");
+    return massKg;
   }
 
   /** Returns the stages in burn order. The returned list cannot be modified. */
   public List<Stage> getStages() {
-    throw new UnsupportedOperationException("TODO(ALI-8)");
+    return stages;
   }
 
   /** Returns the first stage that is not separated. */
   public Stage activeStage() {
-    // TODO(ALI-8): recorre las etapas en orden y devuelve la primera que no esté separada.
-    //  - Si todas están separadas → IllegalStateException
+    for (Stage stage : stages) {
+      if (!stage.isSeparated()) {
+        return stage;
+      }
+    }
     //  TODO(ALI-9): cambia esa excepción por NoActiveStageException.
-    throw new UnsupportedOperationException("TODO(ALI-8)");
+    throw new IllegalStateException("All stages are separated");
   }
 
   /** Separates the active stage, so the next one becomes active. */
   public void separateActiveStage() {
-    // TODO(ALI-8): reutiliza activeStage() y separate(). Son 1 o 2 líneas.
-    throw new UnsupportedOperationException("TODO(ALI-8)");
+    activeStage().separate();
   }
 }
