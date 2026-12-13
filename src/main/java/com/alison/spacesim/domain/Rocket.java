@@ -12,7 +12,6 @@ public class Rocket {
   private final String name;
   private final double massKg;
   private final List<Stage> stages;
-
   /**
    * Creates a rocket.
    *
@@ -27,7 +26,7 @@ public class Rocket {
     }
     this.name = name;
 
-    if (massKg <= 0) {
+    if (massKg <= 0.0) {
       throw new IllegalArgumentException("Mass must be greater than 0");
     }
     this.massKg = massKg;
