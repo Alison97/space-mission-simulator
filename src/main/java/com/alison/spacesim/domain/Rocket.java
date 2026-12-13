@@ -12,6 +12,7 @@ public class Rocket {
   private final String name;
   private final double massKg;
   private final List<Stage> stages;
+
   /**
    * Creates a rocket.
    *
