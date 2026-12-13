@@ -22,21 +22,29 @@ public record TelemetryEvent(
 
   /** Compact constructor: validates the data. Java assigns the fields after it runs. */
   public TelemetryEvent {
-    // TODO(ALI-10): valida cada componente. Todos los errores → IllegalArgumentException.
-    //  - step < 0
-    //  - status null
-    //  - altitudeKm < 0
-    //  - fuelLeft < 0
-    //  - message null o en blanco
-    //  - at null
-    //  En un constructor compacto NO escribes `this.step = step`: Java lo hace por ti al final.
+    if (step < 0) {
+      throw new IllegalArgumentException("Step must be 0 or greater");
+    }
+    if (status == null) {
+      throw new IllegalArgumentException("Status must not be null");
+    }
+    if (altitudeKm < 0) {
+      throw new IllegalArgumentException("Altitude must be 0 or greater");
+    }
+    if (fuelLeft < 0) {
+      throw new IllegalArgumentException("Fuel left must be 0 or greater");
+    }
+    if (message == null || message.isBlank()) {
+      throw new IllegalArgumentException("Message must not be null or blank");
+    }
+    if (at == null) {
+      throw new IllegalArgumentException("Timestamp must not be null");
+    }
   }
 
   /** Creates an event that happens now. */
   public static TelemetryEvent of(
       int step, MissionStatus status, double altitudeKm, double fuelLeft, String message) {
-    // TODO(ALI-10): crea el evento con Instant.now() como `at`.
-    //  Llama al constructor (new TelemetryEvent(...)) para que también pase por la validación.
-    throw new UnsupportedOperationException("TODO(ALI-10)");
+    return new TelemetryEvent(step, status, altitudeKm, fuelLeft, message, Instant.now());
   }
 }
